@@ -86,7 +86,7 @@
   .insetLs { background: linear-gradient(90deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.12) 4%, rgba(0,0,0,0) 9%); }
   .hit { position: absolute; top: 0; height: 100%; width: 50%; z-index: 500; cursor: pointer; }
   .hit.l { left: 0; } .hit.r { right: 0; }
-  .ui { display: flex; align-items: center; gap: 18px; }
+  .ui { display: flex; align-items: center; gap: 48px; }
   .ui button {
     background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.18);
     width: 46px; height: 46px; border-radius: 50%; font-size: 20px; cursor: pointer; transition: background .2s;
@@ -119,16 +119,13 @@
 </div>
 <div class="ui">
   <button id="prev" aria-label="Назад">&#8592;</button>
-  <div class="label" id="label">Обложка</div>
   <button id="next" aria-label="Вперёд">&#8594;</button>
 </div>
-<div class="hint">Листайте кликом по странице, стрелками на клавиатуре или свайпом</div>
 <script>
 (function () {
   const leaves = Array.from(document.querySelectorAll('.leaf'));
   const N = leaves.length;
   const book = document.getElementById('book');
-  const label = document.getElementById('label');
   const prevB = document.getElementById('prev'), nextB = document.getElementById('next');
   const edgesR = document.getElementById('edgesR'), edgesL = document.getElementById('edgesL');
   let pos = 0; // number of flipped leaves
@@ -157,7 +154,6 @@
     book.classList.toggle('closed-back', pos === N);
     edgesR.style.opacity = pos < N - 1 ? 1 : 0;
     edgesL.style.opacity = (pos > 1 && pos < N) ? 1 : 0;
-    label.textContent = names();
     prevB.disabled = pos === 0; nextB.disabled = pos === N;
   }
 
